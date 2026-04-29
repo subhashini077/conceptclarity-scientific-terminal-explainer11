@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept Clarity - Categories</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Concept Clarity</h1>
+        <button id="darkModeToggle2" class="mode-toggle">🌙</button>
+        <button id="logoutBtn3" class="btn logout">Logout</button>
+    </header>
+    <nav class="navbar">
+        <a href="dashboard.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="matching-game.html">Drag and Drop</a>
+        <a href="profile.html">Profile</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <main>
+        <div class="hero-section">
+            <h2>Explore Scientific Concepts</h2>
+            <p>Search and browse scientific terms by category</p>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search scientific terms...">
+                <button id="clearSearch" class="btn small">Clear</button>
+            </div>
+        </div>
+
+        <!-- Category Filter Section -->
+        <div class="filter-section">
+            <h3>Filter by Subject</h3>
+            <div class="category-filters">
+                <button class="filter-btn active" data-filter="all">All Subjects</button>
+                <button class="filter-btn" data-filter="Physics">🔬 Physics</button>
+                <button class="filter-btn" data-filter="Chemistry">⚗️ Chemistry</button>
+                <button class="filter-btn" data-filter="Biology">🧬 Biology</button>
+                <button class="filter-btn" data-filter="Mathematics">📐 Mathematics</button>
+                <button class="filter-btn" data-filter="Computer Science">💻 Computer Science</button>
+                <button class="filter-btn" data-filter="Astronomy">🌌 Astronomy</button>
+                <button class="filter-btn" data-filter="Geology">🗻 Geology</button>
+            </div>
+        </div>
+
+        <!-- All Terms Display -->
+        <div id="allTermsSection" class="terms-section">
+            <h3>All Scientific Terms</h3>
+            <div id="allTermsContainer" class="cards"></div>
+        </div>
+
+        <!-- Search Results -->
+        <div id="searchResults" class="cards" style="display:none;"></div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Concept Clarity. All rights reserved.</p>
+    </footer>
+    <script src="terms.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

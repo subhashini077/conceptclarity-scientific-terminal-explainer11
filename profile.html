@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept Clarity - Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Check authentication immediately
+        if (!localStorage.getItem('conceptUser')) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Student Profile</h1>
+        <button id="darkModeToggle2" class="mode-toggle">🌙</button>
+        <button id="logoutBtn3" class="btn logout">Logout</button>
+    </header>
+    <nav class="navbar">
+        <a href="dashboard.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="matching-game.html">Drag and Drop</a>
+        <a href="profile.html">Profile</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <main>
+        <div class="profile-container">
+            <div class="profile-header">
+                <h2>My Student Profile</h2>
+                <p id="statusMessage" class="status"></p>
+            </div>
+
+            <!-- Profile Display Section -->
+            <div id="profileDisplay" class="profile-display">
+                <div class="profile-card">
+                    <h3>Student Information</h3>
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <span class="label">Full Name:</span>
+                            <span id="displayName" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Email:</span>
+                            <span id="displayEmail" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">School:</span>
+                            <span id="displaySchool" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Grade/Year:</span>
+                            <span id="displayGrade" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Bio:</span>
+                            <span id="displayBio" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Enrolled Courses:</span>
+                            <span id="displayCourses" class="value">-</span>
+                        </div>
+                    </div>
+                    <button id="editBtn" class="btn">Edit Profile</button>
+                </div>
+            </div>
+
+            <!-- Edit Profile Form -->
+            <div id="editProfileForm" class="profile-form" style="display: none;">
+                <form id="profileForm">
+                    <div class="input-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" required placeholder="Enter your first name">
+                    </div>
+                    <div class="input-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="input-group">
+                        <label for="school">School</label>
+                        <input type="text" id="school" name="school" placeholder="e.g., Example High School">
+                    </div>
+                    <div class="input-group">
+                        <label for="grade">Grade/Year</label>
+                        <select id="grade" name="grade">
+                            <option value="">Select Grade</option>
+                            <option value="9th">9th</option>
+                            <option value="10th">10th</option>
+                            <option value="11th">11th</option>
+                            <option value="12th">12th</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio" name="bio" placeholder="Tell us about yourself..." rows="4"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="courses">Enrolled Courses (comma-separated)</label>
+                        <input type="text" id="courses" name="courses" placeholder="e.g., Biology, Chemistry, Physics">
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn save-btn">Save Profile</button>
+                        <button type="button" id="cancelBtn" class="btn cancel-btn">Cancel</button>
+                    </div>
+                </form>
+                <div id="profileMessage" class="message"></div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Concept Clarity. All rights reserved.</p>
+    </footer>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

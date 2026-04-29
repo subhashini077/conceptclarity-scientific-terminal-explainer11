@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept Clarity - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Concept Clarity</h1>
+        <button id="darkModeToggle" class="mode-toggle">🌙</button>
+        <button id="logoutBtn" class="btn logout">Logout</button>
+    </header>
+    <nav class="navbar">
+        <a href="dashboard.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="matching-game.html">Drag and Drop</a>
+        <a href="profile.html">Profile</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <main>
+        <div class="hero-section">
+            <h2>Welcome to Concept Clarity</h2>
+            <p>Understand scientific concepts with ease</p>
+        </div>
+
+        <!-- Science Facts Section -->
+        <div class="science-facts-section">
+            <h3>🔍 Did You Know?</h3>
+            <div class="fact-display">
+                <p id="homepageFact">Loading a fascinating fact...</p>
+            </div>
+            <button class="btn-new-fact" onclick="getNewHomeFact()">Get Another Fact</button>
+        </div>
+
+        <div class="categories-gallery">
+            <div class="category-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="card-content">
+                    <h3>🔬 Physics</h3>
+                    <p>Forces, Motion & Energy</p>
+                </div>
+            </div>
+            <div class="category-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="card-content">
+                    <h3>⚗️ Chemistry</h3>
+                    <p>Atoms, Molecules & Reactions</p>
+                </div>
+            </div>
+            <div class="category-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="card-content">
+                    <h3>🧬 Biology</h3>
+                    <p>Life, Cells & Evolution</p>
+                </div>
+            </div>
+            <div class="category-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                <div class="card-content">
+                    <h3>📐 Mathematics</h3>
+                    <p>Numbers, Equations & Logic</p>
+                </div>
+            </div>
+            <div class="category-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                <div class="card-content">
+                    <h3>💻 Computer Science</h3>
+                    <p>Algorithms & Data Structures</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Concept Clarity. All rights reserved.</p>
+    </footer>
+    <script src="science-facts.js"></script>
+    <script src="terms.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Display a random fact on the homepage when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            displayHomepageFact();
+        });
+
+        async function displayHomepageFact() {
+            const fact = await getRandomFact();
+            const factElement = document.getElementById('homepageFact');
+            if (factElement) {
+                factElement.textContent = fact || 'Science facts are loading...';
+                factElement.style.animation = 'fadeIn 0.6s ease-in';
+            }
+        }
+
+        async function getNewHomeFact() {
+            const factElement = document.getElementById('homepageFact');
+            if (factElement) {
+                factElement.style.animation = 'none';
+                void factElement.offsetWidth;
+                factElement.style.animation = 'fadeIn 0.6s ease-in';
+            }
+            await displayHomepageFact();
+        }
+    </script>
+</body>
+</html>
